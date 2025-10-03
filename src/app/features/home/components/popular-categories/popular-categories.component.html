@@ -1,0 +1,21 @@
+<section class="py-14">
+  <div class="containet">
+    <h2 class="text-4xl mb-8 text-center text-green-800">
+      Shop Popular Categories
+    </h2>
+    <owl-carousel-o [options]="categoryOptions">
+      @for (category of categoriesList; track category._id) {
+      <ng-template carouselSlide [id]="category._id">
+        <div class="border border-green-100 rounded p-2 shadow-lg">
+          <img
+            [src]="category.image"
+            class="w-full h-[250px]"
+            [alt]="category.name"
+          />
+          <h3>{{ category.name }}</h3>
+        </div>
+      </ng-template>
+      }
+    </owl-carousel-o>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+<div class="card overflow-hidden rounded border shadow-md group/card">
+  <div
+    class="cursor-pointer"
+    [routerLink]="['/details', product._id, product.slug]"
+  >
+    <img
+      [src]="product.imageCover"
+      height="200px"
+      class="w-full"
+      [alt]="product.title"
+    />
+    <h3>{{ product.category?.name }}</h3>
+    <h4 class="line-clamp-1">{{ product.title }}</h4>
+    <div class="flex items-center justify-between">
+      <span>{{ product.price }}EGP</span>
+      <span
+        ><i class="fas fa-star text-yellow-500"></i
+        >{{ product.ratingsAverage }}</span
+      >
+    </div>
+  </div>
+  <button (click)="addProductItemToCard(product._id)" class="btn">
+    Add To Cart
+  </button>
+</div>
